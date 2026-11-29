@@ -1,0 +1,14 @@
+{% extends "store/base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<h1>Create account</h1>
+<form class="form" method="post" novalidate>
+  {% csrf_token %}
+  {% for f in form %}
+    <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+    {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+  {% endfor %}
+  <button class="btn">Sign Up</button>
+  <p>Already have an account? <a href="{% url 'store:login' %}">Log in</a> &middot; <a href="{% url 'store:home' %}">Back to Home</a></p>
+</form>
+{% endblock %}

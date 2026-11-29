@@ -1,0 +1,29 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'store:home' %}">Home</a> / <a href="{% url 'store:products' %}">Products</a> / {{ product.name }}</p>
+<div class="detail">
+  <div class="thumb big"><img src="{% static 'store/images/' %}{{ product.image }}" alt="{{ product.name }}"></div>
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p class="tag">{{ product.tagline }}</p>
+    <p>{{ product.desc }}</p>
+    <h3>Highlights</h3>
+    <ul>{% for s in product.specs %}<li>{{ s }}</li>{% endfor %}</ul>
+    <p class="price">From &#8377;{{ product.price }} <small>(demo price)</small></p>
+    <a class="btn" href="{% url 'store:contact' %}">Enquire</a>
+    <a class="btn ghost" href="{% url 'store:products' %}">Back to products</a>
+  </div>
+</div>
+{% if related %}
+<h2>More in {{ product.category }}</h2>
+<div class="grid">
+  {% for p in related %}
+  <a class="card" href="{% url 'store:product_detail' p.slug %}">
+    <div class="thumb"><img src="{% static 'store/images/' %}{{ p.image }}" alt="{{ p.name }}"></div><h3>{{ p.name }}</h3><p>{{ p.tagline }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

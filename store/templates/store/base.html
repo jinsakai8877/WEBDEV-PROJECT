@@ -1,0 +1,56 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Apple{% endblock %} | Apple Store (Student Project)</title>
+  <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="{% url 'store:home' %}"> </a>
+    <nav class="links">
+      <a href="{% url 'store:products' %}">Store</a>
+      <a href="{% url 'store:products' %}?category=Mac">Mac</a>
+      <a href="{% url 'store:products' %}?category=iPad">iPad</a>
+      <a href="{% url 'store:products' %}?category=iPhone">iPhone</a>
+      <a href="{% url 'store:products' %}?category=Watch">Watch</a>
+      <a href="{% url 'store:products' %}?category=AirPods">AirPods</a>
+      <a href="{% url 'store:about' %}">About</a>
+      <a href="{% url 'store:contact' %}">Support</a>
+    </nav>
+    <div class="auth">
+      {% if user.is_authenticated %}
+        <span>Hi, {{ user.first_name|default:user.username }}</span>
+        <form method="post" action="{% url 'store:logout' %}">{% csrf_token %}<button class="btn small">Logout</button></form>
+      {% else %}
+        <a href="{% url 'store:login' %}">Login</a>
+        <a class="btn small" href="{% url 'store:signup' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% block hero %}{% endblock %}
+<main class="container">
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="fcols">
+      {% for col in footer_cols %}<div>
+        {% for heading, links in col %}<h4>{{ heading }}</h4>
+          {% for text, url in links %}<a href="{{ url }}">{{ text }}</a>{% endfor %}
+        {% endfor %}</div>{% endfor %}
+    </div>
+    <div class="fbase">
+      <p>Student Django project inspired by apple.com. Not an official Apple website. &copy; Demo only.</p>
+      <p><a href="{% url 'store:home' %}">Home</a> &middot; <a href="{% url 'store:about' %}">About</a> &middot; <a href="{% url 'store:contact' %}">Contact</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

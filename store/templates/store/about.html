@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About this project</h1>
+<p>This website is a Django mini project inspired by the layout of apple.com. It demonstrates URL routing, template inheritance, static files, forms and Django authentication.</p>
+<p>All names are used for educational purposes only; this is not an official Apple website.</p>
+<a class="btn" href="{% url 'store:products' %}">Browse products</a>
+<a class="btn ghost" href="{% url 'store:contact' %}">Contact us</a>
+{% endblock %}

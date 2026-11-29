@@ -1,0 +1,33 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block hero %}
+<div class="promo">Get up to 6 months of No Cost EMI on selected products with eligible cards (demo offer). <a href="{% url 'store:products' %}">Shop &rsaquo;</a></div>
+<section class="hero">
+  <h1>iPhone</h1>
+  <p>Meet the most powerful iPhone line-up ever.</p>
+  <a class="btn" href="{% url 'store:product_detail' 'iphone-16-pro' %}">Learn more</a>
+  <a class="btn ghost" href="{% url 'store:products' %}?category=iPhone">Shop iPhone</a>
+  <img src="{% static 'store/images/iphone-16-pro.jpg' %}" alt="iPhone illustration">
+</section>
+{% endblock %}
+{% block content %}
+<h2>Shop by category</h2>
+<div class="tiles">
+  {% for p in featured_all %}
+  <a class="tile" href="{% url 'store:products' %}?category={{ p.category|urlencode }}">
+    <h3>{{ p.category }}</h3><p>{{ p.tagline }}</p>
+    <img src="{% static 'store/images/' %}{{ p.image }}" alt="{{ p.category }}">
+  </a>
+  {% endfor %}
+</div>
+<h2>Featured products</h2>
+<div class="grid">
+  {% for p in featured %}
+  <a class="card" href="{% url 'store:product_detail' p.slug %}">
+    <div class="thumb"><img src="{% static 'store/images/' %}{{ p.image }}" alt="{{ p.name }}"></div>
+    <h3>{{ p.name }}</h3><p>{{ p.tagline }}</p><span class="price">From &#8377;{{ p.price }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

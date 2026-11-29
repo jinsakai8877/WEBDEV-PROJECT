@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Store</h1>
+<form class="search" method="get">{% if active %}<input type="hidden" name="category" value="{{ active }}">{% endif %}<input name="q" value="{{ q }}" placeholder="Search products"><button class="btn small">Search</button></form>
+<div class="chips">
+  <a class="chip {% if not active %}on{% endif %}" href="{% url 'store:products' %}">All</a>
+  {% for c in categories %}<a class="chip {% if c == active %}on{% endif %}" href="{% url 'store:products' %}?category={{ c|urlencode }}">{{ c }}</a>{% endfor %}
+</div>
+<div class="grid">
+  {% for p in products %}
+  <a class="card" href="{% url 'store:product_detail' p.slug %}">
+    <div class="thumb"><img src="{% static 'store/images/' %}{{ p.image }}" alt="{{ p.name }}"></div>
+    <h3>{{ p.name }}</h3><p>{{ p.tagline }}</p>
+    <span class="price">From &#8377;{{ p.price }}</span>
+  </a>
+  {% empty %}<p>No products found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

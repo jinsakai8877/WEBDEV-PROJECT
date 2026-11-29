@@ -1,0 +1,27 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Mac system files
+.DS_Store
+
+# Test and coverage files
+.coverage
+htmlcov/
+
+# IDE settings
+.idea/
