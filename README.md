@@ -1,4 +1,4 @@
-<img width="1512" height="982" alt="WebPage_1" src="https://github.com/user-attachments/assets/b92c24fa-c02d-4e08-b4c5-8820f35a2566" /># Apple Store – Django Mini Project
+Django Mini Project
 
 **Student: 1.
 MD NADIM SARBAR    2502140103
