@@ -135,6 +135,12 @@ Selected website screenshots are included below. Additional screenshots covering
 <img width="1512" height="982" alt="WebPage_2" src="https://github.com/user-attachments/assets/a47a474d-0b0d-47cc-9809-2aa18dfef6ca" />
 <img width="1512" height="982" alt="WebPage_1" src="https://github.com/user-attachments/assets/b7baf800-1ea1-47fe-ba6b-560d1c55e4de" />
 
-## 11. Repository
+## 11. Project Demonstration Video
+
+A short screen recording demonstrating the website navigation and functionality is available here:
+
+[Watch the Project Demonstration](https://drive.google.com/file/d/1OSiW1SOKFZrRNMxWg6FMABuIfGDQJBA6/view?usp=sharing)
+
+## 12. Repository
 
 GitHub: https://github.com/jinsakai8877/WEBDEV-PROJECT
