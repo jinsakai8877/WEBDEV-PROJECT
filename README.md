@@ -1,6 +1,11 @@
 # Apple Store – Django Mini Project
 
-**Student:** <name> | **Roll No:** <roll> | **Section:** <section>
+**Student: 1.
+MD NADIM SARBAR    2502140103
+MOHD HAMZA KHAN    2502140043
+BISWAJIT MOHARANA  2502140143
+JAY KUMAR MAHTO    2502140097
+SATYAM AGGARWAL    2502140070
 
 ## Objective
 Multi-page Django website inspired by apple.com (light header, promo banner, hero, mega-footer; product images are original SVG illustrations in `static/store/images/`) demonstrating routing, template inheritance, static files, forms and authentication.
