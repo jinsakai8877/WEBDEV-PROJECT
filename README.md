@@ -97,9 +97,6 @@ Start the development server:
 python manage.py runserver
 ```
 
-Open the website:
-
-http://127.0.0.1:8000/
 
 ## 7. Forms and Authentication
 
